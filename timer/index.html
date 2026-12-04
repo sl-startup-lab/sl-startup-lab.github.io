@@ -4,163 +4,230 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>타이머 · SL Startup Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;800;900&family=Noto+Sans+KR:wght@400;600;800;900&display=swap" rel="stylesheet">
   <style>
+    /* 디자인: 메인 페이지와 같은 Brand & Digital Studio 스타일 */
     :root {
       color-scheme: light;
-      --bg: #f4f4f2;
-      --surface: #fcfcfb;
-      --text: #0b0b0b;
-      --text-2: #52514e;
-      --muted: #8a8984;
-      --border: #e4e4e0;
-      --track: #ecebe7;
-      --accent: #2a78d6;
-      --accent-text: #ffffff;
-      --done: #eb6834;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:where(:not([data-theme="light"])) {
-        color-scheme: dark;
-        --bg: #121211;
-        --surface: #1a1a19;
-        --text: #f0efec;
-        --text-2: #c3c2b7;
-        --muted: #8f8e88;
-        --border: #2c2c2a;
-        --track: #272725;
-        --accent: #3987e5;
-        --accent-text: #ffffff;
-        --done: #d95926;
-      }
+      --cobalt: #2b35ff;
+      --ink: #0d0d0d;
+      --paper: #f2f0ea;
+      --paper-2: #e6e3da;
+      --muted: #77746c;
+      --font: "Epilogue", "Noto Sans KR", -apple-system, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: -apple-system, "Segoe UI", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 24px 16px 48px;
+      margin: 0; min-height: 100vh;
+      font-family: var(--font);
+      background: var(--cobalt); color: var(--paper);
+      line-height: 1.5; -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      display: flex; flex-direction: column;
     }
+    .caps { text-transform: uppercase; letter-spacing: 0.02em; font-weight: 600; font-size: 0.78rem; }
+    .inner { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* 상단 메뉴 */
+    .nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 22px 0; }
+    .logo { font-weight: 900; font-size: 1.25rem; letter-spacing: -0.03em; text-transform: uppercase; color: inherit; text-decoration: none; }
+    .nav .center { color: rgba(242, 240, 234, 0.75); text-align: center; }
     .back {
-      align-self: flex-start;
-      max-width: 520px; width: 100%; margin: 0 auto 16px;
-      color: var(--text-2); text-decoration: none; font-size: 0.9rem;
+      justify-self: end; color: inherit; text-decoration: none;
+      font-weight: 900; font-size: 1.05rem; text-transform: uppercase;
     }
-    .back:hover { color: var(--accent); }
+    .back:hover { color: var(--ink); }
+
+    /* 본문 */
     .app {
-      width: 100%; max-width: 520px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px 24px;
-      text-align: center;
+      display: grid; gap: 48px; align-items: start;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 440px);
+      grid-template-areas: "intro timer" "panel timer";
+      padding-top: 40px; padding-bottom: 24px;
     }
-    h1 { margin: 0 0 20px; font-size: 1.4rem; }
+    .intro { grid-area: intro; }
+    .timer-col { grid-area: timer; }
+    .panel-col { grid-area: panel; min-width: 0;
+    }
+    .label { margin-bottom: 14px; }
+    h1 {
+      margin: 0; color: var(--ink);
+      font-size: clamp(3rem, 8vw, 6.4rem); font-weight: 900;
+      line-height: 0.95; letter-spacing: -0.05em; text-transform: uppercase; word-break: keep-all;
+    }
+    .lead { margin: 18px 0 0; max-width: 420px; }
+
+    /* 코너 브래킷 프레임 + 검정 시계 카드 */
+    .proof { position: relative; padding: 10px; }
+    .proof::before, .proof::after, .proof .br1, .proof .br2 {
+      content: ""; position: absolute; width: 14px; height: 14px; border: 2px solid var(--ink);
+    }
+    .proof::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+    .proof::after  { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+    .proof .br1    { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+    .proof .br2    { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+    .clock-card { background: var(--ink); color: var(--paper); padding: 22px; }
+    .card-top { display: flex; justify-content: space-between; color: rgba(242, 240, 234, 0.7); }
 
     /* 원형 진행 표시 */
-    .ring { position: relative; width: min(280px, 100%); aspect-ratio: 1; margin: 0 auto 24px; }
+    .ring { position: relative; width: min(300px, 100%); aspect-ratio: 1; margin: 18px auto 6px; }
     .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-    .ring circle { fill: none; stroke-width: 10; }
-    .ring .track { stroke: var(--track); }
-    .ring .progress {
-      stroke: var(--accent); stroke-linecap: round;
-      transition: stroke-dashoffset 0.25s linear, stroke 0.2s;
-    }
-    .app.finished .ring .progress { stroke: var(--done); }
-    .display {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-    }
+    .ring circle { fill: none; stroke-width: 8; }
+    .ring .track { stroke: #262626; }
+    .ring .progress { stroke: var(--cobalt); stroke-linecap: butt; transition: stroke-dashoffset 0.25s linear, stroke 0.2s; }
+    .app.finished .ring .progress { stroke: var(--paper); }
+    .display { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .time {
-      font-size: clamp(2.4rem, 11vw, 3.4rem); font-weight: 700;
-      font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+      font-size: clamp(2.8rem, 12vw, 4rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1;
+      font-variant-numeric: tabular-nums;
     }
-    .state { color: var(--text-2); font-size: 0.95rem; margin-top: 4px; }
-    .app.finished .time { color: var(--done); animation: blink 1s steps(2, start) infinite; }
+    .state { margin-top: 8px; color: rgba(242, 240, 234, 0.7); text-transform: uppercase; font-weight: 700; font-size: 0.85rem; }
+    .app.finished .time { color: #9ea3ff; animation: blink 1s steps(2, start) infinite; }
+    .app.finished .state { color: var(--paper); }
     @keyframes blink { to { visibility: hidden; } }
+    .proof-cap { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
+    .swatch { display: flex; border: 1px solid var(--ink); }
+    .swatch i { width: 12px; height: 10px; display: block; }
 
-    /* 시간 입력 */
-    .inputs { display: flex; justify-content: center; align-items: flex-end; gap: 8px; margin-bottom: 16px; }
-    .inputs label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--text-2); }
+    /* 오프화이트 조작 패널 */
+    .panel { background: var(--paper); color: var(--ink); padding: 24px; max-width: 560px; }
+    .panel h2 { margin: 0 0 14px; font-size: 1.1rem; font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; }
+
+    .inputs { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 18px; }
+    .inputs label { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; }
     .inputs input {
-      width: 76px; padding: 10px 6px; text-align: center;
-      font-size: 1.4rem; font-variant-numeric: tabular-nums;
-      color: var(--text); background: var(--bg);
-      border: 1px solid var(--border); border-radius: 10px;
+      width: 84px; padding: 10px 6px; text-align: center;
+      font-family: var(--font); font-size: 1.8rem; font-weight: 900; letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 0;
     }
-    .inputs input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .inputs input:disabled { opacity: 0.5; }
-    .colon { font-size: 1.4rem; padding-bottom: 10px; color: var(--muted); }
+    .inputs input:focus { outline: none; background: #fff; box-shadow: 4px 4px 0 var(--cobalt); }
+    .inputs input:disabled { opacity: 0.45; }
+    .colon { font-size: 1.8rem; font-weight: 900; padding-bottom: 10px; }
 
-    /* 빠른 설정 */
-    .presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 24px; padding: 0 0 2px 2px; }
     .presets button {
-      padding: 6px 14px; font-size: 0.88rem;
-      background: transparent; color: var(--text-2);
-      border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+      padding: 8px 14px; font-family: var(--font); font-size: 0.82rem; font-weight: 800; text-transform: uppercase;
+      background: transparent; color: var(--ink); cursor: pointer;
+      border: 2px solid var(--ink); border-radius: 0; margin: 0 0 -2px -2px;
+      transition: background 0.15s, color 0.15s;
     }
-    .presets button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .presets button:hover:not(:disabled) { background: var(--cobalt); color: var(--paper); }
     .presets button:disabled { opacity: 0.4; cursor: default; }
 
-    /* 조작 버튼 */
-    .controls { display: flex; justify-content: center; gap: 12px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; }
     .controls button {
-      min-width: 120px; padding: 12px 20px; font-size: 1rem; font-weight: 600;
-      border-radius: 12px; cursor: pointer; border: 1px solid var(--border);
-      background: transparent; color: var(--text);
+      min-width: 140px; padding: 13px 20px; cursor: pointer;
+      font-family: var(--font); font-size: 1rem; font-weight: 800; text-transform: uppercase;
+      border: 2px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink);
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
     }
-    .controls .primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-    .controls button:hover { filter: brightness(1.08); }
-    .controls button:disabled { opacity: 0.4; cursor: default; filter: none; }
-    .hint { margin: 18px 0 0; color: var(--muted); font-size: 0.8rem; }
-    .sound { display: inline-flex; gap: 6px; align-items: center; margin-top: 12px; color: var(--text-2); font-size: 0.88rem; cursor: pointer; }
+    .controls .primary { background: var(--ink); color: var(--paper); }
+    .controls .primary::after { content: "  ↗"; color: #9ea3ff; }
+    .controls button:hover:not(:disabled) { transform: translate(-3px, -3px); box-shadow: 3px 3px 0 var(--cobalt); }
+    .controls button:disabled { opacity: 0.4; cursor: default; }
+
+    .sound { display: inline-flex; gap: 8px; align-items: center; margin-top: 18px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+    .sound input { accent-color: var(--cobalt); width: 16px; height: 16px; }
+    .hint { margin: 10px 0 0; color: var(--muted); }
+
+    /* 거대한 워드마크 */
+    .wordmark {
+      margin: auto 0 -0.18em; padding-top: 24px; text-align: right;
+      font-size: clamp(5rem, 24vw, 21rem); font-weight: 900; line-height: 0.85;
+      letter-spacing: -0.06em; color: var(--ink); text-transform: uppercase;
+      text-shadow: 0.025em 0.02em 0 var(--paper);
+      white-space: nowrap; user-select: none; overflow: hidden;
+    }
+
+    @media (max-width: 820px) {
+      .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "timer" "panel"; gap: 28px; padding-top: 16px; }
+      .nav .center { display: none; }
+      .nav { grid-template-columns: 1fr 1fr; }
+      .proof, .proof-cap { max-width: 420px; }
+    }
+    @media (max-width: 420px) {
+      .inputs input { width: 70px; font-size: 1.5rem; }
+      .controls button { flex: 1; min-width: 0; }
+      .panel { padding: 20px; }
+    }
   </style>
 </head>
 <body>
-  <a class="back" href="../">← 대시보드로 돌아가기</a>
+  <header class="inner">
+    <nav class="nav">
+      <a class="logo" href="../">SL Startup Lab</a>
+      <div class="center caps">Project 02 · Timer</div>
+      <a class="back" href="../">← 대시보드</a>
+    </nav>
+  </header>
 
-  <main class="app" id="app">
-    <h1>⏱ 타이머</h1>
+  <main class="inner app" id="app">
+    <!-- 제목 -->
+    <div class="intro">
+      <div class="label caps">Project 02 / 실습 프로젝트</div>
+      <h1>집중할<br>시간을<br>정한다.</h1>
+      <p class="lead caps">시간을 설정하고 시작을 누르세요. 끝나면 알림음이 울립니다.</p>
+    </div>
 
-    <div class="ring">
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <circle class="track" cx="60" cy="60" r="52"></circle>
-        <circle class="progress" id="progress" cx="60" cy="60" r="52"></circle>
-      </svg>
-      <div class="display">
-        <div class="time" id="time" role="timer" aria-live="off">05:00</div>
-        <div class="state" id="state">시간을 설정하세요</div>
+    <!-- 조작 패널 -->
+    <div class="panel-col">
+      <div class="panel">
+        <h2>시간 설정</h2>
+        <div class="inputs">
+          <label>시<input id="h" type="number" min="0" max="23" value="0" inputmode="numeric"></label>
+          <span class="colon">:</span>
+          <label>분<input id="m" type="number" min="0" max="59" value="5" inputmode="numeric"></label>
+          <span class="colon">:</span>
+          <label>초<input id="s" type="number" min="0" max="59" value="0" inputmode="numeric"></label>
+        </div>
+
+        <div class="presets" id="presets">
+          <button data-sec="60">1분</button>
+          <button data-sec="180">3분</button>
+          <button data-sec="300">5분</button>
+          <button data-sec="600">10분</button>
+          <button data-sec="1500">25분 뽀모도로</button>
+        </div>
+
+        <div class="controls">
+          <button class="primary" id="startBtn">시작</button>
+          <button id="resetBtn">초기화</button>
+        </div>
+
+        <label class="sound"><input type="checkbox" id="soundOn" checked> 종료 알림음</label>
+        <p class="hint caps">단축키: Space 시작/일시정지 · R 초기화</p>
       </div>
     </div>
 
-    <div class="inputs">
-      <label>시<input id="h" type="number" min="0" max="23" value="0" inputmode="numeric"></label>
-      <span class="colon">:</span>
-      <label>분<input id="m" type="number" min="0" max="59" value="5" inputmode="numeric"></label>
-      <span class="colon">:</span>
-      <label>초<input id="s" type="number" min="0" max="59" value="0" inputmode="numeric"></label>
+    <!-- 타이머 (코너 브래킷 프레임) -->
+    <div class="timer-col">
+      <div class="proof">
+        <span class="br1"></span><span class="br2"></span>
+        <div class="clock-card">
+          <div class="card-top caps"><span>Timer · Live</span><span>⏱</span></div>
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="track" cx="60" cy="60" r="52"></circle>
+              <circle class="progress" id="progress" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="display">
+              <div class="time" id="time" role="timer" aria-live="off">05:00</div>
+              <div class="state" id="state">시간을 설정하세요</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-cap caps">
+        <span>Proof 02. 집중 타이머</span>
+        <span class="swatch" aria-hidden="true"><i style="background:#0d0d0d"></i><i style="background:#f2f0ea"></i><i style="background:#9ea3ff"></i><i style="background:#2b35ff"></i></span>
+      </div>
     </div>
-
-    <div class="presets" id="presets">
-      <button data-sec="60">1분</button>
-      <button data-sec="180">3분</button>
-      <button data-sec="300">5분</button>
-      <button data-sec="600">10분</button>
-      <button data-sec="1500">25분 (뽀모도로)</button>
-    </div>
-
-    <div class="controls">
-      <button class="primary" id="startBtn">시작</button>
-      <button id="resetBtn">초기화</button>
-    </div>
-
-    <label class="sound"><input type="checkbox" id="soundOn" checked> 종료 알림음</label>
-    <p class="hint">단축키: Space 시작/일시정지 · R 초기화</p>
   </main>
+
+  <div class="wordmark" aria-hidden="true">Timer</div>
 
 <script>
 const $ = id => document.getElementById(id);

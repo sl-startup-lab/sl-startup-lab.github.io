@@ -368,7 +368,7 @@
         </a>
       </li>
       <li>
-        <a class="card" href="timer/">
+        <a class="card" href="timer/" data-direct>
           <span class="num">02</span>
           <h3>타이머</h3>
           <p>시간을 설정하고 카운트다운하는 타이머</p>
@@ -563,6 +563,15 @@ function tick() {
 }
 tick();
 setInterval(tick, 1000);
+
+/* ---------- 프로젝트 카드 → 홈 버튼이 있는 보기 화면(view/)으로 열기 ----------
+   카드의 href는 실제 프로젝트 주소 그대로 두면 됩니다.
+   보기 화면 없이 바로 열고 싶은 카드에는 data-direct 를 붙이세요. */
+document.querySelectorAll('#work a.card:not([data-direct])').forEach(a => {
+  const n = a.querySelector('.num').textContent.trim();
+  a.href = `view/?p=${n}`;
+  a.removeAttribute('target');
+});
 
 /* ---------- 히어로 프로젝트 수 ---------- */
 {
