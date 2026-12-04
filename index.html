@@ -226,6 +226,18 @@
     }
     .badge.live { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
+    /* ---------- 모바일 보정 ---------- */
+    @media (max-width: 600px) {
+      .hero-main { gap: 32px; padding-top: 24px; }
+      .clock-card { aspect-ratio: auto; min-height: 0; gap: 18px; }
+      .clock-card .big-n { display: none; }
+      .headline { font-size: clamp(2.4rem, 11vw, 3.4rem); }
+      section.block { padding: 52px 0; }
+      .card { min-height: 0; padding: 18px; }
+      .num { font-size: 2.4rem; }
+      .panel { padding: 20px; }
+    }
+
     /* ---------- 푸터 ---------- */
     footer { background: var(--ink); color: var(--paper); padding: 72px 0 32px; }
     footer .big {
