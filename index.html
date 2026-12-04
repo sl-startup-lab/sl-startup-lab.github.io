@@ -4,351 +4,491 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SL Startup Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;800;900&family=Noto+Sans+KR:wght@400;600;800;900&display=swap" rel="stylesheet">
   <style>
+    /* 디자인: Brand & Digital Studio 템플릿 스타일 — 코발트 / 니어블랙 / 오프화이트, 전부 대문자 Epilogue */
     :root {
       color-scheme: light;
-      --bg: #f4f4f2;
-      --surface: #fcfcfb;
-      --text: #0b0b0b;
-      --text-2: #52514e;
-      --muted: #8a8984;
-      --border: #e4e4e0;
-      --grid: #ecebe7;
-      --accent: #2a78d6;
-      --badge-bg: #eef0f4;
-      --s1: #2a78d6;
-      --s2: #eb6834;
-      --s3: #1baf7a;
-      --ok: #008300;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:where(:not([data-theme="light"])) {
-        color-scheme: dark;
-        --bg: #121211;
-        --surface: #1a1a19;
-        --text: #f0efec;
-        --text-2: #c3c2b7;
-        --muted: #8f8e88;
-        --border: #2c2c2a;
-        --grid: #272725;
-        --accent: #3987e5;
-        --badge-bg: #2a2a28;
-        --s1: #3987e5;
-        --s2: #d95926;
-        --s3: #199e70;
-        --ok: #0ca30c;
-      }
+      --cobalt: #2b35ff;
+      --ink: #0d0d0d;
+      --paper: #f2f0ea;
+      --paper-2: #e6e3da;
+      --font: "Epilogue", "Noto Sans KR", -apple-system, "Segoe UI", sans-serif;
+
+      /* 차트·패널이 읽는 값 (패널은 오프화이트 바탕) */
+      --bg: var(--ink);
+      --surface: #f2f0ea;
+      --text: #0d0d0d;
+      --text-2: #3d3c39;
+      --muted: #77746c;
+      --border: #0d0d0d;
+      --grid: #d9d5ca;
+      --accent: #2b35ff;
+      --s1: #2b35ff;
+      --s2: #0d0d0d;
+      --s3: #9ea3ff;
+      --ok: #2b35ff;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, "Segoe UI", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: var(--font);
+      background: var(--ink);
+      color: var(--paper);
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 16px 56px; }
+    .caps { text-transform: uppercase; letter-spacing: 0.02em; font-weight: 600; font-size: 0.78rem; }
+    .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
-    /* 상단: 인사 + 시계 */
-    .top {
-      display: flex; flex-wrap: wrap; gap: 16px;
-      justify-content: space-between; align-items: flex-end;
-      margin-bottom: 24px;
+    /* ---------- HERO (코발트) ---------- */
+    .hero { background: var(--cobalt); color: var(--paper); overflow: hidden; }
+    .nav {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 22px 0;
     }
-    .top h1 { margin: 0; font-size: 1.9rem; }
-    .greet { margin: 4px 0 0; color: var(--text-2); }
-    .clock { text-align: right; }
-    .clock .time {
-      font-size: 2.4rem; font-weight: 700; letter-spacing: 0.02em;
-      font-variant-numeric: tabular-nums; line-height: 1.1;
-    }
-    .clock .date { color: var(--text-2); font-size: 0.95rem; }
+    .logo { font-weight: 900; font-size: 1.25rem; letter-spacing: -0.03em; text-transform: uppercase; }
+    .nav .center { color: rgba(242, 240, 234, 0.75); text-align: center; }
+    .nav .right { justify-self: end; display: flex; align-items: center; gap: 10px; }
+    .nav .right a { color: inherit; text-decoration: none; font-weight: 900; font-size: 1.05rem; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+    .burger { width: 20px; display: grid; gap: 4px; }
+    .burger i { display: block; height: 2px; background: currentColor; }
 
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+    .hero-main {
+      display: grid; gap: 48px; align-items: center;
+      grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+      padding: 48px 0 24px;
     }
-    .panel h2 { margin: 0 0 4px; font-size: 1.05rem; }
-    .panel .sub { margin: 0 0 12px; color: var(--muted); font-size: 0.85rem; }
-    .demo {
-      font-size: 0.72rem; font-weight: 600; color: var(--muted);
-      border: 1px solid var(--border); border-radius: 999px;
-      padding: 0 8px; margin-left: 6px; vertical-align: middle;
+    @media (max-width: 820px) {
+      .hero-main { grid-template-columns: minmax(0, 1fr); }
+      .nav .center { display: none; }
+      .nav { grid-template-columns: 1fr 1fr; }
     }
 
-    /* 숫자 카드 */
+    /* 코너 브래킷 프레임 */
+    .proof { position: relative; padding: 10px; max-width: 320px; }
+    .proof::before, .proof::after, .proof .br1, .proof .br2 {
+      content: ""; position: absolute; width: 14px; height: 14px; border: 2px solid var(--ink);
+    }
+    .proof::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+    .proof::after  { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+    .proof .br1    { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+    .proof .br2    { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+    .clock-card {
+      background: var(--ink); color: var(--paper);
+      aspect-ratio: 4 / 5; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      filter: grayscale(1);
+    }
+    .clock-card .time {
+      font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 900; letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums; line-height: 0.95;
+    }
+    .clock-card .date { color: rgba(242, 240, 234, 0.7); }
+    .clock-card .big-n { font-size: 7rem; font-weight: 900; line-height: 0.8; letter-spacing: -0.06em; color: var(--paper); }
+    .proof-cap { max-width: 320px; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
+    .swatch { display: flex; border: 1px solid var(--ink); }
+    .swatch i { width: 12px; height: 10px; display: block; }
+
+    .hero-copy { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; }
+    .hero-copy .label { text-align: right; line-height: 1.3; padding-top: 10px; }
+    @media (max-width: 560px) { .hero-copy { grid-template-columns: minmax(0, 1fr); } .hero-copy .label { text-align: left; } }
+    .headline {
+      margin: 0; color: var(--ink);
+      font-size: clamp(2.6rem, 7vw, 5.6rem); font-weight: 900;
+      line-height: 0.98; letter-spacing: -0.045em; text-transform: uppercase;
+      word-break: keep-all;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; margin-top: 32px; }
+    .btn {
+      display: inline-flex; align-items: stretch; background: var(--ink); color: var(--paper);
+      text-decoration: none; text-transform: uppercase; font-weight: 800; font-size: 0.95rem;
+      border: 2px solid var(--ink); transition: transform 0.15s;
+    }
+    .btn span { padding: 12px 16px; }
+    .btn b { display: grid; place-items: center; width: 44px; border-left: 2px solid var(--cobalt); background: var(--ink); color: var(--paper); transition: background 0.15s; }
+    .btn:hover { transform: translate(-3px, -3px); box-shadow: 3px 3px 0 var(--paper); }
+    .btn:hover b { background: var(--cobalt); }
+    .greet { margin: 0; line-height: 1.4; }
+
+    /* 거대한 워드마크 */
+    .wordmark {
+      margin: 24px 0 -0.18em; text-align: right;
+      font-size: clamp(5rem, 22vw, 20rem); font-weight: 900; line-height: 0.85;
+      letter-spacing: -0.06em; color: var(--ink); text-transform: uppercase;
+      text-shadow: 0.025em 0.02em 0 var(--paper);
+      white-space: nowrap; user-select: none;
+    }
+
+    /* ---------- 섹션 공통 ---------- */
+    section.block { padding: 72px 0; }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+      border-bottom: 2px solid currentColor; padding-bottom: 14px; margin-bottom: 28px;
+    }
+    .sec-head h2 {
+      margin: 0; font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 900;
+      letter-spacing: -0.045em; line-height: 0.95; text-transform: uppercase;
+    }
+    .sec-head .idx { opacity: 0.7; }
+
+    /* ---------- 숫자 (사실 표) ---------- */
     .stats {
-      display: grid; gap: 16px; margin-bottom: 16px;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      border-top: 1px solid rgba(242, 240, 234, 0.25);
     }
-    .stat .label { color: var(--text-2); font-size: 0.88rem; }
-    .stat .value { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .stat .value small { font-size: 0.95rem; font-weight: 500; color: var(--text-2); margin-left: 2px; }
-    .stat .note { color: var(--muted); font-size: 0.82rem; }
-    .stat .up { color: var(--ok); font-weight: 600; }
+    .stat { padding: 22px 20px 22px 0; border-bottom: 1px solid rgba(242, 240, 234, 0.25); }
+    .stat .label { color: rgba(242, 240, 234, 0.65); text-transform: uppercase; font-weight: 600; font-size: 0.8rem; }
+    .stat .value {
+      font-size: clamp(3rem, 6vw, 4.6rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1;
+      font-variant-numeric: tabular-nums; margin: 10px 0 8px; color: var(--paper);
+    }
+    .stat .value small { font-size: 1rem; font-weight: 600; letter-spacing: 0; color: rgba(242, 240, 234, 0.6); margin-left: 6px; }
+    .stat .note { color: rgba(242, 240, 234, 0.6); font-size: 0.85rem; }
+    .stat .up { color: #9ea3ff; font-weight: 700; }
+    .demo {
+      font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      border: 1px solid currentColor; padding: 1px 6px; margin-left: 6px; vertical-align: middle; opacity: 0.6;
+    }
 
-    /* 차트 영역 */
+    /* ---------- 오프화이트 패널 ---------- */
+    .panel { background: var(--paper); color: var(--ink); padding: 24px; }
+    .panel h2 { margin: 0 0 4px; font-size: 1.3rem; font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; }
+    .panel .sub { margin: 0 0 14px; color: var(--muted); font-size: 0.85rem; }
     .charts {
-      display: grid; gap: 16px; margin-bottom: 16px;
+      display: grid; gap: 2px; margin-top: 2px;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
     }
     @media (max-width: 760px) { .charts { grid-template-columns: minmax(0, 1fr); } }
     .chart-box { position: relative; }
     #pie-box { max-width: 220px; margin: 0 auto; }
     #line-box { height: 260px; }
-    .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 0.88rem; color: var(--text-2); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 0.85rem; color: var(--text-2); text-transform: uppercase; font-weight: 600; }
     .legend span { display: inline-flex; align-items: center; gap: 6px; }
-    .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-    details { margin-top: 10px; font-size: 0.85rem; color: var(--text-2); }
+    .legend i { width: 10px; height: 10px; display: inline-block; }
+    details { margin-top: 12px; font-size: 0.85rem; color: var(--text-2); }
+    summary { cursor: pointer; text-transform: uppercase; font-weight: 700; font-size: 0.78rem; }
     details table { border-collapse: collapse; margin-top: 6px; width: 100%; }
-    details td, details th { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--grid); }
+    details td, details th { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--grid); }
     details td:last-child, details th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 
-    /* 목표 + 한마디 */
     .row2 {
-      display: grid; gap: 16px; margin-bottom: 28px;
+      display: grid; gap: 2px; margin-top: 2px;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     }
     .goals { list-style: none; margin: 0; padding: 0; }
-    .goals li { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--grid); }
+    .goals li { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--grid); font-weight: 600; }
     .goals li:last-child { border-bottom: 0; }
     .goals .chk {
-      width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--border);
-      flex: none; display: grid; place-items: center; font-size: 12px; color: #fff;
+      width: 20px; height: 20px; border: 2px solid var(--ink);
+      flex: none; display: grid; place-items: center; font-size: 12px; color: var(--paper);
     }
-    .goals .done .chk { background: var(--ok); border-color: var(--ok); }
+    .goals .done .chk { background: var(--cobalt); border-color: var(--cobalt); }
     .goals .done span:last-child { color: var(--muted); text-decoration: line-through; }
-    .bar { height: 8px; background: var(--grid); border-radius: 4px; overflow: hidden; margin-top: 12px; }
-    .bar div { height: 100%; background: var(--accent); border-radius: 4px; }
-    .quote { font-size: 1.15rem; margin: 8px 0; }
-    .quote-by { color: var(--muted); font-size: 0.88rem; margin: 0; }
+    .bar { height: 10px; background: var(--paper-2); overflow: hidden; margin-top: 14px; border: 1px solid var(--ink); }
+    .bar div { height: 100%; background: var(--cobalt); }
+    .panel.quote-panel { background: var(--cobalt); color: var(--paper); display: flex; flex-direction: column; justify-content: space-between; }
+    .quote {
+      font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.05;
+      margin: 18px 0; color: var(--ink); word-break: keep-all;
+    }
+    .quote-by { color: var(--paper); margin: 0; text-transform: uppercase; font-weight: 700; font-size: 0.85rem; }
 
-    /* 프로젝트 카드 */
-    .section-title { font-size: 1.15rem; margin: 0 0 12px; }
+    /* ---------- 프로젝트 (오프화이트 섹션) ---------- */
+    .work { background: var(--paper); color: var(--ink); }
     .grid {
-      display: grid; gap: 16px; list-style: none; margin: 0; padding: 0;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      display: grid; list-style: none; margin: 0; padding: 0;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      border-top: 2px solid var(--ink); border-left: 2px solid var(--ink);
     }
+    .grid li { border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
     .card {
-      display: flex; flex-direction: column; gap: 6px; height: 100%;
-      padding: 20px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 14px;
-      color: inherit; text-decoration: none;
-      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      position: relative; display: flex; flex-direction: column; gap: 8px; height: 100%; min-height: 220px;
+      padding: 22px; color: inherit; text-decoration: none; background: var(--paper);
+      transition: background 0.18s, color 0.18s;
     }
-    a.card:hover, a.card:focus-visible {
-      transform: translateY(-3px); border-color: var(--accent);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); outline: none;
-    }
-    .card.disabled { cursor: not-allowed; }
-    .num { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
-    .card h3 { font-size: 1.1rem; margin: 0; }
-    .card p { margin: 0; color: var(--text-2); font-size: 0.92rem; flex: 1; }
+    a.card:hover, a.card:focus-visible { background: var(--cobalt); color: var(--paper); outline: none; }
+    a.card:hover .num, a.card:focus-visible .num { color: var(--ink); }
+    a.card:hover p, a.card:focus-visible p { color: rgba(242, 240, 234, 0.85); }
+    .card.disabled { cursor: not-allowed; color: var(--muted); background: repeating-linear-gradient(-45deg, var(--paper), var(--paper) 10px, var(--paper-2) 10px, var(--paper-2) 11px); }
+    .num { font-size: 3rem; font-weight: 900; letter-spacing: -0.06em; line-height: 0.9; color: var(--cobalt); transition: color 0.18s; }
+    .card.disabled .num { color: var(--muted); }
+    .card h3 { font-size: 1.35rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; margin: 8px 0 0; text-transform: uppercase; word-break: keep-all; }
+    .card p { margin: 0; color: var(--text-2); font-size: 0.9rem; flex: 1; transition: color 0.18s; }
     .badge {
-      align-self: flex-start; margin-top: 6px; padding: 2px 10px;
-      font-size: 0.8rem; border-radius: 999px;
-      background: var(--badge-bg); color: var(--text-2);
+      align-self: flex-start; margin-top: 8px; padding: 6px 10px;
+      font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em;
+      border: 2px solid currentColor;
     }
-    .badge.live { background: var(--accent); color: #fff; }
-    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 40px; }
+    .badge.live { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+    /* ---------- 푸터 ---------- */
+    footer { background: var(--ink); color: var(--paper); padding: 72px 0 32px; }
+    footer .big {
+      font-size: clamp(3rem, 11vw, 9rem); font-weight: 900; letter-spacing: -0.06em; line-height: 0.88;
+      text-transform: uppercase; margin: 0 0 40px;
+    }
+    footer .big em { font-style: normal; color: var(--cobalt); }
+    footer .bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid rgba(242, 240, 234, 0.25); padding-top: 18px; color: rgba(242, 240, 234, 0.6); }
   </style>
 </head>
 <body>
-<div class="wrap">
 
-  <!-- 상단: 인사말 + 실시간 시계 -->
-  <header class="top">
-    <div>
-      <h1>SL Startup Lab</h1>
-      <p class="greet" id="greet">안녕하세요!</p>
-    </div>
-    <div class="clock" aria-live="off">
-      <div class="time" id="clock-time">--:--:--</div>
-      <div class="date" id="clock-date"></div>
-    </div>
-  </header>
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="inner">
+    <nav class="nav">
+      <div class="logo">SL Startup Lab</div>
+      <div class="center caps">AI 실습 스튜디오 · Startup Lab</div>
+      <div class="right"><a href="#work"><span class="burger"><i></i><i></i></span>Work</a></div>
+    </nav>
 
-  <!-- 숫자 카드 (값은 아래 스크립트의 DASHBOARD 데이터에서 채움) -->
-  <section class="stats" id="stats"></section>
-
-  <!-- 차트 영역 -->
-  <section class="charts">
-    <div class="panel">
-      <h2>학습 분야 비율 <span class="demo">데모</span></h2>
-      <p class="sub" id="pie-sub"></p>
-      <div class="chart-box" id="pie-box">
-        <canvas id="pie" role="img" aria-label="학습 분야 비율 파이 차트"></canvas>
+    <div class="hero-main">
+      <!-- 실시간 시계 (코너 브래킷 프레임) -->
+      <div>
+        <div class="proof">
+          <span class="br1"></span><span class="br2"></span>
+          <div class="clock-card" aria-live="off">
+            <div class="caps">Now · Live</div>
+            <div class="big-n" aria-hidden="true">SL</div>
+            <div>
+              <div class="time" id="clock-time">--:--:--</div>
+              <div class="date caps" id="clock-date"></div>
+            </div>
+          </div>
+        </div>
+        <div class="proof-cap caps">
+          <span>Proof 01. 오늘의 실습실</span>
+          <span class="swatch" aria-hidden="true"><i style="background:#0d0d0d"></i><i style="background:#f2f0ea"></i><i style="background:#9ea3ff"></i><i style="background:#2b35ff"></i></span>
+        </div>
       </div>
-      <div class="legend" id="pie-legend"></div>
-      <details><summary>표로 보기</summary><table id="pie-table"></table></details>
+
+      <div class="hero-copy">
+        <div class="label caps">Startup<br>Practice Lab</div>
+        <div>
+          <h1 class="headline">작게 시작해서<br>매일 조금씩<br>나아간다.</h1>
+          <div class="cta-row">
+            <a class="btn" href="#work"><span>프로젝트 보기</span><b>↗</b></a>
+            <p class="greet caps"><span id="hero-count">13 Projects Live</span><br><span id="greet">안녕하세요!</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true">SL&nbsp;Lab</div>
+</header>
+
+<!-- ===== 대시보드 ===== -->
+<section class="block">
+  <div class="inner">
+    <div class="sec-head">
+      <h2>Dashboard</h2>
+      <span class="idx caps">01 / 학습 현황</span>
     </div>
 
-    <div class="panel">
-      <h2>최근 7일 학습 시간 <span class="demo">데모</span></h2>
-      <p class="sub" id="line-sub"></p>
-      <div class="chart-box" id="line-box">
-        <canvas id="line" role="img" aria-label="최근 7일 학습 시간 꺾은선 그래프"></canvas>
-      </div>
-      <details><summary>표로 보기</summary><table id="line-table"></table></details>
-    </div>
-  </section>
+    <!-- 숫자 (값은 아래 스크립트의 DASHBOARD 데이터에서 채움) -->
+    <div class="stats" id="stats"></div>
 
-  <!-- 오늘의 목표 + 한마디 -->
-  <section class="row2">
-    <div class="panel">
-      <h2>오늘의 목표 <span class="demo">데모</span></h2>
-      <ul class="goals" id="goals"></ul>
-      <div class="bar" aria-hidden="true"><div id="goal-bar"></div></div>
-      <p class="sub" id="goal-text" style="margin:6px 0 0"></p>
-    </div>
-    <div class="panel">
-      <h2>오늘의 한마디</h2>
-      <p class="quote" id="quote"></p>
-      <p class="quote-by" id="quote-by"></p>
-    </div>
-  </section>
+    <div style="height:40px"></div>
 
-  <!-- 프로젝트 카드
-       링크 연결 방법: 준비된 프로젝트는
-       <div class="card disabled" aria-disabled="true"> 를
-       <a class="card" href="주소" target="_blank" rel="noopener"> 로 바꾸고 (닫는 태그도 </a>)
-       배지를 <span class="badge live">바로가기 ↗</span> 로 바꾸면 됩니다. -->
-  <h2 class="section-title">실습 프로젝트</h2>
-  <ul class="grid">
-    <li>
-      <a class="card" href="https://nuaa2026-sketch.github.io/my_todolist/" target="_blank" rel="noopener">
-        <span class="num">01</span>
-        <h3>할일 목록 리스트</h3>
-        <p>할 일을 추가하고 완료 표시하는 To-Do 앱</p>
-        <span class="badge live">바로가기 ↗</span>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="timer/">
-        <span class="num">02</span>
-        <h3>타이머</h3>
-        <p>시간을 설정하고 카운트다운하는 타이머</p>
-        <span class="badge live">바로가기 ↗</span>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="https://nlpdiet.vercel.app/" target="_blank" rel="noopener">
-        <span class="num">03</span>
-        <h3>다이어트앱</h3>
-        <p>식단과 체중을 기록하는 다이어트 도우미</p>
-        <span class="badge live">바로가기 ↗</span>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="https://startcompass.github.io/" target="_blank" rel="noopener">
-        <span class="num">04</span>
-        <h3>창업나침반</h3>
-        <p>창업 아이디어와 방향을 잡아 주는 도구</p>
-        <span class="badge live">바로가기 ↗</span>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="https://item-lab.vercel.app/" target="_blank" rel="noopener">
-        <span class="num">05</span>
-        <h3>아이템랩</h3>
-        <p>사업 아이템을 정리하고 검토하는 실습</p>
-        <span class="badge live">바로가기 ↗</span>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="https://course-score-connect.lovable.app" target="_blank" rel="noopener">
-        <span class="num">06</span>
-        <h3>파크골프_스코어카드</h3>
-        <p>파크골프 라운드 점수를 기록하는 스코어카드</p>
-        <span class="badge live">바로가기 ↗</span>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="https://good-insurance-guide.lovable.app" target="_blank" rel="noopener">
-        <span class="num">07</span>
-        <h3>보험앱</h3>
-        <p>내 보험 보장 내용을 한눈에 보는 앱</p>
-        <span class="badge live">바로가기 ↗</span>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="https://arcane-wisdom-app.lovable.app" target="_blank" rel="noopener">
-        <span class="num">08</span>
-        <h3>타로앱</h3>
-        <p>마음 속 질문을 타로 카드로 풀어 보는 앱</p>
-        <span class="badge live">바로가기 ↗</span>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="https://insta-toon-maker.lovable.app" target="_blank" rel="noopener">
-        <span class="num">09</span>
-        <h3>인스타툰</h3>
-        <p>우리 가게 고정 캐릭터로 인스타툰 만들기</p>
-        <span class="badge live">바로가기 ↗</span>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="https://penroot.vercel.app/" target="_blank" rel="noopener">
-        <span class="num">10</span>
-        <h3>블로그대행_펜루트</h3>
-        <p>블로그 마케팅 대행 에이전시 소개 사이트</p>
-        <span class="badge live">바로가기 ↗</span>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="https://motionclass-lyart.vercel.app/" target="_blank" rel="noopener">
-        <span class="num">11</span>
-        <h3>모션클래스</h3>
-        <p>주제 한 줄로 수업용 모션그래픽 영상을 만드는 AI 도구</p>
-        <span class="badge live">바로가기 ↗</span>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="https://blueclub.vercel.app/" target="_blank" rel="noopener">
-        <span class="num">12</span>
-        <h3>블루클럽 백천점</h3>
-        <p>남성 전문 미용실 소개·예약·이벤트 페이지</p>
-        <span class="badge live">바로가기 ↗</span>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="aishot/">
-        <span class="num">13</span>
-        <h3>AiShot</h3>
-        <p>AI 숏폼 영상 제작 대행 에이전시 소개 사이트</p>
-        <span class="badge live">바로가기 ↗</span>
-      </a>
-    </li>
-    <li>
-      <div class="card disabled" aria-disabled="true">
-        <span class="num">14</span>
-        <h3>새 프로젝트</h3>
-        <p>다음 실습 자료가 들어갈 자리</p>
-        <span class="badge">준비 중</span>
+    <!-- 차트 영역 -->
+    <div class="charts">
+      <div class="panel">
+        <h2>학습 분야 비율 <span class="demo">데모</span></h2>
+        <p class="sub" id="pie-sub"></p>
+        <div class="chart-box" id="pie-box">
+          <canvas id="pie" role="img" aria-label="학습 분야 비율 파이 차트"></canvas>
+        </div>
+        <div class="legend" id="pie-legend"></div>
+        <details><summary>표로 보기</summary><table id="pie-table"></table></details>
       </div>
-    </li>
-    <li>
-      <div class="card disabled" aria-disabled="true">
-        <span class="num">15</span>
-        <h3>새 프로젝트</h3>
-        <p>다음 실습 자료가 들어갈 자리</p>
-        <span class="badge">준비 중</span>
-      </div>
-    </li>
-    <li>
-      <div class="card disabled" aria-disabled="true">
-        <span class="num">16</span>
-        <h3>새 프로젝트</h3>
-        <p>다음 실습 자료가 들어갈 자리</p>
-        <span class="badge">준비 중</span>
-      </div>
-    </li>
-  </ul>
 
-  <footer>© SL Startup Lab</footer>
-</div>
+      <div class="panel">
+        <h2>최근 7일 학습 시간 <span class="demo">데모</span></h2>
+        <p class="sub" id="line-sub"></p>
+        <div class="chart-box" id="line-box">
+          <canvas id="line" role="img" aria-label="최근 7일 학습 시간 꺾은선 그래프"></canvas>
+        </div>
+        <details><summary>표로 보기</summary><table id="line-table"></table></details>
+      </div>
+    </div>
+
+    <!-- 오늘의 목표 + 한마디 -->
+    <div class="row2">
+      <div class="panel">
+        <h2>오늘의 목표 <span class="demo">데모</span></h2>
+        <ul class="goals" id="goals"></ul>
+        <div class="bar" aria-hidden="true"><div id="goal-bar"></div></div>
+        <p class="sub" id="goal-text" style="margin:8px 0 0"></p>
+      </div>
+      <div class="panel quote-panel">
+        <h2>오늘의 한마디</h2>
+        <p class="quote" id="quote"></p>
+        <p class="quote-by" id="quote-by"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 프로젝트 ===== -->
+<section class="block work" id="work">
+  <div class="inner">
+    <div class="sec-head">
+      <h2>Selected Work</h2>
+      <span class="idx caps">02 / 실습 프로젝트</span>
+    </div>
+    <!-- 프로젝트 카드
+         링크 연결 방법: 준비된 프로젝트는
+         <div class="card disabled" aria-disabled="true"> 를
+         <a class="card" href="주소" target="_blank" rel="noopener"> 로 바꾸고 (닫는 태그도 </a>)
+         배지를 <span class="badge live">바로가기 ↗</span> 로 바꾸면 됩니다. -->
+    <ul class="grid">
+      <li>
+        <a class="card" href="https://nuaa2026-sketch.github.io/my_todolist/" target="_blank" rel="noopener">
+          <span class="num">01</span>
+          <h3>할일 목록 리스트</h3>
+          <p>할 일을 추가하고 완료 표시하는 To-Do 앱</p>
+          <span class="badge live">바로가기 ↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="timer/">
+          <span class="num">02</span>
+          <h3>타이머</h3>
+          <p>시간을 설정하고 카운트다운하는 타이머</p>
+          <span class="badge live">바로가기 ↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://nlpdiet.vercel.app/" target="_blank" rel="noopener">
+          <span class="num">03</span>
+          <h3>다이어트앱</h3>
+          <p>식단과 체중을 기록하는 다이어트 도우미</p>
+          <span class="badge live">바로가기 ↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://startcompass.github.io/" target="_blank" rel="noopener">
+          <span class="num">04</span>
+          <h3>창업나침반</h3>
+          <p>창업 아이디어와 방향을 잡아 주는 도구</p>
+          <span class="badge live">바로가기 ↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://item-lab.vercel.app/" target="_blank" rel="noopener">
+          <span class="num">05</span>
+          <h3>아이템랩</h3>
+          <p>사업 아이템을 정리하고 검토하는 실습</p>
+          <span class="badge live">바로가기 ↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://course-score-connect.lovable.app" target="_blank" rel="noopener">
+          <span class="num">06</span>
+          <h3>파크골프_스코어카드</h3>
+          <p>파크골프 라운드 점수를 기록하는 스코어카드</p>
+          <span class="badge live">바로가기 ↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://good-insurance-guide.lovable.app" target="_blank" rel="noopener">
+          <span class="num">07</span>
+          <h3>보험앱</h3>
+          <p>내 보험 보장 내용을 한눈에 보는 앱</p>
+          <span class="badge live">바로가기 ↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://arcane-wisdom-app.lovable.app" target="_blank" rel="noopener">
+          <span class="num">08</span>
+          <h3>타로앱</h3>
+          <p>마음 속 질문을 타로 카드로 풀어 보는 앱</p>
+          <span class="badge live">바로가기 ↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://insta-toon-maker.lovable.app" target="_blank" rel="noopener">
+          <span class="num">09</span>
+          <h3>인스타툰</h3>
+          <p>우리 가게 고정 캐릭터로 인스타툰 만들기</p>
+          <span class="badge live">바로가기 ↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://penroot.vercel.app/" target="_blank" rel="noopener">
+          <span class="num">10</span>
+          <h3>블로그대행_펜루트</h3>
+          <p>블로그 마케팅 대행 에이전시 소개 사이트</p>
+          <span class="badge live">바로가기 ↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://motionclass-lyart.vercel.app/" target="_blank" rel="noopener">
+          <span class="num">11</span>
+          <h3>모션클래스</h3>
+          <p>주제 한 줄로 수업용 모션그래픽 영상을 만드는 AI 도구</p>
+          <span class="badge live">바로가기 ↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://blueclub.vercel.app/" target="_blank" rel="noopener">
+          <span class="num">12</span>
+          <h3>블루클럽 백천점</h3>
+          <p>남성 전문 미용실 소개·예약·이벤트 페이지</p>
+          <span class="badge live">바로가기 ↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="aishot/">
+          <span class="num">13</span>
+          <h3>AiShot</h3>
+          <p>AI 숏폼 영상 제작 대행 에이전시 소개 사이트</p>
+          <span class="badge live">바로가기 ↗</span>
+        </a>
+      </li>
+      <li>
+        <div class="card disabled" aria-disabled="true">
+          <span class="num">14</span>
+          <h3>새 프로젝트</h3>
+          <p>다음 실습 자료가 들어갈 자리</p>
+          <span class="badge">준비 중</span>
+        </div>
+      </li>
+      <li>
+        <div class="card disabled" aria-disabled="true">
+          <span class="num">15</span>
+          <h3>새 프로젝트</h3>
+          <p>다음 실습 자료가 들어갈 자리</p>
+          <span class="badge">준비 중</span>
+        </div>
+      </li>
+      <li>
+        <div class="card disabled" aria-disabled="true">
+          <span class="num">16</span>
+          <h3>새 프로젝트</h3>
+          <p>다음 실습 자료가 들어갈 자리</p>
+          <span class="badge">준비 중</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 푸터 ===== -->
+<footer>
+  <div class="inner">
+    <p class="big">Keep<br><em>Building.</em></p>
+    <div class="bottom caps">
+      <span>© SL Startup Lab</span>
+      <span>AI 실습 스튜디오</span>
+    </div>
+  </div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
@@ -412,9 +552,15 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
+/* ---------- 히어로 프로젝트 수 ---------- */
+{
+  const live = document.querySelectorAll('#work a.card').length;
+  document.getElementById('hero-count').textContent = `${live} Projects Live · ${document.querySelectorAll('#work .card').length} Slots`;
+}
+
 /* ---------- 숫자 카드 ---------- */
 document.getElementById('stats').innerHTML = DASHBOARD.stats.map(s => `
-  <div class="panel stat">
+  <div class="stat">
     <div class="label">${s.label} <span class="demo">데모</span></div>
     <div class="value">${s.value}<small>${s.unit}</small></div>
     <div class="note">${s.note}${s.change ? ` <span class="up">▲ ${s.change}</span>` : ''}</div>
@@ -436,10 +582,10 @@ const centerText = {
     ctx.save();
     ctx.textAlign = 'center';
     ctx.fillStyle = css('--text');
-    ctx.font = '700 28px -apple-system, "Segoe UI", "Noto Sans KR", sans-serif';
+    ctx.font = '900 30px Epilogue, "Noto Sans KR", sans-serif';
     ctx.fillText(total, x, y + 4);
     ctx.fillStyle = css('--text-2');
-    ctx.font = '13px -apple-system, "Segoe UI", "Noto Sans KR", sans-serif';
+    ctx.font = '600 12px Epilogue, "Noto Sans KR", sans-serif';
     ctx.fillText('총 시간', x, y + 24);
     ctx.restore();
   },
@@ -458,7 +604,7 @@ const peakLabel = {
     ctx.save();
     ctx.textAlign = 'center';
     ctx.fillStyle = css('--text');
-    ctx.font = '600 12px -apple-system, "Segoe UI", "Noto Sans KR", sans-serif';
+    ctx.font = '800 12px Epilogue, "Noto Sans KR", sans-serif';
     ctx.fillText(values[i] + DASHBOARD.line.unit, pt.x, pt.y - 12);
     ctx.restore();
   },
@@ -470,13 +616,13 @@ function tooltipStyle() {
     titleColor: css('--surface'),
     bodyColor: css('--surface'),
     padding: 10,
-    cornerRadius: 8,
+    cornerRadius: 0,
     displayColors: false,
   };
 }
 
 function drawCharts() {
-  Chart.defaults.font.family = '-apple-system, "Segoe UI", "Noto Sans KR", sans-serif';
+  Chart.defaults.font.family = 'Epilogue, "Noto Sans KR", sans-serif';
   Chart.defaults.color = css('--text-2');
 
   /* 도넛(파이) 차트 */
@@ -492,7 +638,7 @@ function drawCharts() {
         data: pie.data.map(d => d.value),
         backgroundColor: SERIES(),
         borderColor: css('--surface'),
-        borderWidth: 2,
+        borderWidth: 3,
         hoverOffset: 6,
       }],
     },
@@ -532,9 +678,10 @@ function drawCharts() {
         borderColor: s1,
         backgroundColor: s1 + '1f',
         fill: true,
-        borderWidth: 2,
+        borderWidth: 3,
         tension: 0,
-        pointRadius: 4,
+        pointRadius: 5,
+        pointStyle: 'rect',
         pointHoverRadius: 6,
         pointBackgroundColor: s1,
         pointBorderColor: css('--surface'),
@@ -574,8 +721,9 @@ function drawCharts() {
 
 if (window.Chart) {
   drawCharts();
-  // 라이트/다크 모드가 바뀌면 색을 다시 적용
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawCharts);
+
+  // 웹폰트가 로드되면 차트 글꼴을 다시 적용
+  if (document.fonts) document.fonts.ready.then(drawCharts);
 } else {
   ['pie-box', 'line-box'].forEach(id => {
     document.getElementById(id).innerHTML = '<p class="sub">차트를 불러오지 못했습니다.</p>';
